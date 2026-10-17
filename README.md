@@ -14,7 +14,6 @@
     + Fix version: 1.3.4
 
 # FDSKeyTv
-* Please use STM32CubeProgrammer to flash the menu rom file "fdskey_tv_menu.bin" into 0x08070000
 * FDSKeyTv's functions just like the original FDSKey.
 * One new feature has been added to the settings list, allowing you to choose how to browse games:
   - On TV: The game list will appear on the TV.
@@ -26,11 +25,18 @@
 * For details, please see this demonstration: https://www.youtube.com/watch?v=ZjAdUov6Ob8
 
 ## Keynotes:
-* After select onTV mode of GAME LIST option, you need to reboot device to enter to on TV menu mode. The prevention for the failure of ROMS browsing after select onTV of GAME LIST option is now not available.
-* In TV mode, the 'L' and 'R' buttons are disabled to preserve ''menu'' function's states.
-* When the FDSKey is performing read/write operations to the FDS device, all button functions are restricted to prevent certain known state machine failures.
-* To switch over to original FDSKey feature, just hold 'L' button during  power up.
-* Due to limited of resource consumption of stm32g0 uC, rough estimation of num of ROMs can be browsed on TV currently is around 500 files.
+- How to do:
+  + Step 1: Download the latest release version.
+  + Step 2: Flash the `fdskey_tv_menu.bin` file into address `0x08070000` (currently, this can only be done using an ST-Link or another STM32 debugger).
+  + Step 3: Update the firmware by placing `fdskey.bin` onto the SD card and performing the firmware update by holding the 4 buttons..blabla.. (just like the original FDSKey).
+  + Step 4: Please place all ROM files in the root directory. Currently, the game list only works from the root folder of the SD card.
+  + Step 5: Set the Game List to "On TV" mode in the settings menu.
+  + Step 6: Power cycle the device and enjoy.
+- After selecting the On TV mode for the GAME LIST option, you need to reboot the device to enter the TV menu mode. Safeguards to prevent potential ROM browsing failures after enabling this mode are currently unavailable.
+- In TV mode, the 'L' and 'R' buttons are disabled to preserve the menu function states.
+- When the FDSKey is performing read/write operations with the FDS device, all button functions are restricted to prevent known state machine failures.
+- To switch back to the original FDSKey features, simply hold the 'L' button during power-up.
+- Due to resource limitations of the STM32G0 microcontroller, the rough estimate for the maximum number of ROMs that can be browsed on the TV is currently around 500 files.
 
 # FDSKey
 * Goto original repo of ClusterM for detail https://github.com/ClusterM/fdskey
